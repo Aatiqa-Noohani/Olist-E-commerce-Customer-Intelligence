@@ -2,7 +2,9 @@
 import mysql.connector
 import streamlit as st
 
+
 def get_connection():
+
     try:
         connection = mysql.connector.connect(
             host=st.secrets["mysql"]["host"],
@@ -11,7 +13,8 @@ def get_connection():
             database=st.secrets["mysql"]["database"]
         )
 
-        return connection
+        if connection.is_connected():
+            return connection
 
     except mysql.connector.Error as error:
         st.error(f"MySQL connection failed: {error}")
@@ -20,4 +23,3 @@ def get_connection():
     except Exception as error:
         st.error(f"Configuration error: {error}")
         return None
-
